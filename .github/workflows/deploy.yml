@@ -31,9 +31,10 @@ jobs:
           token: ${{ secrets.VAULT_TOKEN }}
           path: vault
 
-      - name: Link vault folders into content
+      - name: Copy vault folders into content
         run: |
           for folder in "00 - INBOX" "01 - PROJECTS" "02 - AREAS" "03 - RESOURCES" "05 - GALAXY"; do
+            rm -rf "content/${folder}"
             cp -r "vault/${folder}" "content/${folder}"
           done
 
